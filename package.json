@@ -1,0 +1,16 @@
+{
+	"name": "practica-ci",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@12.21.0",
+	"scripts": {
+		"comprobar": "tsc --noEmit",
+		"lint": "biome check",
+		"test": "vitest run"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.10",
+		"typescript": "6.0.3",
+		"vitest": "5.1.2"
+	}
+}

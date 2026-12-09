@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copiar el repositorio
+        uses: actions/checkout@v7
+      - name: Instalar pnpm y Node
+        uses: pnpm/setup@v3
+        with:
+          runtime: node@24
+          cache: true
+          install: false
+      - name: Instalar las dependencias
+        run: pnpm install --frozen-lockfile
+      - name: Comprobar los tipos
+        run: pnpm comprobar
+      - name: Comprobar con Biome
+        run: pnpm exec biome ci
+      - name: Ejecutar las pruebas
+        run: pnpm test
