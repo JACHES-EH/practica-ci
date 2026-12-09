@@ -2,7 +2,7 @@
 
 // Arma el texto de una orden para la pantalla, como «Orden 1003: Ana».
 export function textoOrden(numero: number, tecnico: string | null): string {
-	return `Orden ${numero}: ${tecnico ?? "sin técnico"}`;
+	return `Orden ${numero}: ${tecnico}`;
 }
 
 // Imita una consulta a la base: la promesa recibe la orden 100 milisegundos
